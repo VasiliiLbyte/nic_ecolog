@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <title>Страница не найдена — НИЦ «Эколог»</title>
+  <link rel="icon" type="image/png" href="/assets/favicon-512.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/onest/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/tokens/reset.css">
+  <link rel="stylesheet" href="/tokens/fonts.css">
+  <link rel="stylesheet" href="/tokens/colors.css">
+  <link rel="stylesheet" href="/tokens/typography.css">
+  <link rel="stylesheet" href="/tokens/spacing.css">
+  <link rel="stylesheet" href="/tokens/fluid.css">
+  <link rel="stylesheet" href="/tokens/effects.css">
+  <link rel="stylesheet" href="/tokens/responsive.css">
+  <!-- site styles -->
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+    }
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--f-blue);
+      outline-offset: 4px;
+    }
+    .ft a:focus-visible {
+      outline-color: #FFFFFF;
+    }
+    .error-content {
+      flex: 1 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+      align-content: center;
+      align-items: center;
+      gap: clamp(24px, 5vw, 64px);
+      width: 100%;
+    }
+    h1 {
+      max-width: 12ch;
+    }
+    .error-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-top: 24px;
+    }
+    .error-home {
+      min-width: 0;
+      background: transparent;
+      color: var(--f-blue);
+      box-shadow: inset 0 0 0 1px var(--f-blue);
+    }
+    .error-home:active {
+      box-shadow: inset 0 0 0 1px var(--f-blue);
+    }
+    .sample {
+      position: relative;
+      display: grid;
+      place-items: center;
+      aspect-ratio: 5 / 4;
+      overflow: hidden;
+      border-radius: 8px;
+      isolation: isolate;
+      background:
+        url('/assets/figma/grain-a10-d100.webp'),
+        radial-gradient(ellipse at 8% 100%, var(--f-green), transparent 68%),
+        linear-gradient(125deg, var(--f-heading), var(--f-blue));
+      background-size: 128px 128px, auto, auto;
+      color: #FFFFFF;
+    }
+    .sample::before {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, var(--line-on-dark) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--line-on-dark) 1px, transparent 1px);
+      background-position: center;
+      background-size: 32px 32px;
+      content: '';
+    }
+    .sample-number {
+      font-size: clamp(68px, 14vw, 192px);
+      font-weight: 250;
+      letter-spacing: -.065em;
+      line-height: 1;
+      padding-right: .065em;
+    }
+    .sample-zero {
+      position: relative;
+    }
+    .sample-zero::before,
+    .sample-zero::after {
+      position: absolute;
+      top: 50%;
+      left: 53%;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      content: '';
+    }
+    .sample-zero::before {
+      width: .78em;
+      aspect-ratio: 1;
+      border: 1px solid var(--f-green-l);
+    }
+    .sample-zero::after {
+      width: .045em;
+      aspect-ratio: 1;
+      background: var(--f-green-l);
+    }
+    @media (max-width: 720px) {
+      .error-content { grid-template-columns: minmax(0, 1fr); }
+      .error-actions .btn-cta { height: 44px; }
+      .error-actions .btn-cta:first-child { flex: 0 1 210px; min-width: 0; }
+      .sample { aspect-ratio: 5 / 3; }
+      .sample-number { font-size: clamp(68px, 22vw, 140px); }
+    }
+  </style>
+</head>
+<body>
+  <!-- site header -->
+  <main class="wrap error-content">
+    <div>
+      <p class="eye">Ошибка 404</p>
+      <h1>Страница не найдена</h1>
+      <p class="lead">Искали даже под микроскопом.</p>
+      <div class="error-actions">
+        <a class="btn-cta" href="/uslugi/">К услугам</a>
+        <a class="btn-cta error-home" href="/">На главную</a>
+      </div>
+    </div>
+    <div class="sample" aria-hidden="true">
+      <div class="sample-number">4<span class="sample-zero">0</span>4</div>
+    </div>
+  </main>
+  <!-- site footer -->
+  <!-- site menu script -->
+</body>
+</html>
