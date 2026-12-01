@@ -8,6 +8,7 @@ import {
   footerBlock,
   headBlock,
   menuScript,
+  pageStyles,
   renderHubPage,
   renderServicePage,
   setSiteOptions,
@@ -82,6 +83,14 @@ function injectMetrika(page) {
 
 function copyDir(src, dest) {
   cpSync(join(root, src), join(out, src), { recursive: true });
+}
+
+// The common shell generates relative paths for root pages. An error document
+// is rendered at the requested URL, which can be nested at any depth.
+function rootErrorPagePaths(html) {
+  return html
+    .replace(/(\s(?:href|src)=")(?![/#]|[a-z][a-z\d+.-]*:)(?=[^"])/gi, '$1/')
+    .replaceAll("url('assets/", "url('/assets/");
 }
 
 // Adds a «Блог» link right after the given anchor link (header nav, footer «Центр», mobile menu), only when the blog is built.
@@ -212,6 +221,13 @@ if (existsSync(join(root, 'api'))) {
 writeFileSync(join(out, '.nojekyll'), '');
 writeFileSync(join(out, 'privacy.html'), injectMetrika(privacyHtml));
 writeFileSync(join(out, 'soglasie.html'), injectMetrika(consentHtml));
+const errorPageOptions = { depth: 0, uslugiHref: '/uslugi/' };
+const errorPage = readFileSync(join(root, 'content', '404.html'), 'utf8')
+  .replace('<!-- site styles -->', () => `<style>${pageStyles()}</style>`)
+  .replace('<!-- site header -->', () => rootErrorPagePaths(chromeBar({ ...errorPageOptions, crumbsHtml: '' })))
+  .replace('<!-- site footer -->', () => rootErrorPagePaths(footerBlock(errorPageOptions)))
+  .replace('<!-- site menu script -->', () => menuScript());
+writeFileSync(join(out, '404.html'), errorPage);
 cpSync(join(root, 'yandex_23287c8f5d0b434c.html'), join(out, 'yandex_23287c8f5d0b434c.html'));
 
 // --- Wave-1 service pages (NIC-004 Phase A) ---
@@ -301,7 +317,9 @@ writeFileSync(join(out, 'CNAME'), 'nic-ecolog.ru\n');
 // make-devpreview.mjs writes its own .htaccess for devpreview, so these rules never reach it.
 writeFileSync(
   join(out, '.htaccess'),
-  `RewriteEngine On
+  `ErrorDocument 404 /404.html
+
+RewriteEngine On
 
 # www.nic-ecolog.ru → nic-ecolog.ru (same path and query)
 RewriteCond %{HTTP_HOST} ^www\\.nic-ecolog\\.ru$ [NC]
